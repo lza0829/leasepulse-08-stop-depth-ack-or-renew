@@ -96,7 +96,8 @@ def init_schema() -> None:
               early_renew TEXT NOT NULL,
               sticky_ip TEXT NOT NULL,
               conflict_probe TEXT NOT NULL,
-              stop_grant TEXT NOT NULL
+              stop_grant TEXT NOT NULL,
+              stop_depth TEXT NOT NULL DEFAULT '只挡新Ack'
             );
             CREATE TABLE IF NOT EXISTS occupancy(
               id INTEGER PRIMARY KEY,
@@ -114,3 +115,9 @@ def init_schema() -> None:
             );
             '''
         )
+        # 旧库平滑加列：止授深度口径（只挡新Ack / 连续租也挡）
+        cols = {r["name"] for r in conn.execute("PRAGMA table_info(policy)").fetchall()}
+        if "stop_depth" not in cols:
+            conn.execute(
+                "ALTER TABLE policy ADD COLUMN stop_depth TEXT NOT NULL DEFAULT '只挡新Ack'"
+            )

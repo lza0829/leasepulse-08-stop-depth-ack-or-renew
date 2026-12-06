@@ -17,7 +17,7 @@ export function formatResult(x) {
   if (x.到期) parts.push(`到期 ${x.到期}`);
   if (x.lease_sec != null) {
     parts.push(
-      `租约${x.lease_sec}秒 · T1 ${x.t1_ratio} · T2 ${x.t2_ratio} · 提前续${x.early_renew} · 粘滞${x.sticky_ip} · 冲突${x.conflict_probe} · 止授${x.stop_grant}`,
+      `租约${x.lease_sec}秒 · T1 ${x.t1_ratio} · T2 ${x.t2_ratio} · 提前续${x.early_renew} · 粘滞${x.sticky_ip} · 冲突${x.conflict_probe} · 止授${x.stop_grant} · 深度${x.stop_depth ?? "—"}`,
     );
   }
   if (x.对齐 != null) {

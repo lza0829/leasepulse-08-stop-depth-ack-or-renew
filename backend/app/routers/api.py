@@ -14,6 +14,7 @@ class PolicyBody(BaseModel):
     粘滞地址: str | None = None
     冲突探测: str | None = None
     止授: str | None = None
+    止授深度: str | None = None
 
 
 class DiscoverBody(BaseModel):
@@ -130,6 +131,7 @@ def policy_set(body: PolicyBody):
         "粘滞地址": "sticky_ip",
         "冲突探测": "conflict_probe",
         "止授": "stop_grant",
+        "止授深度": "stop_depth",
     }
     fields = {}
     for zh, en in mapping.items():
